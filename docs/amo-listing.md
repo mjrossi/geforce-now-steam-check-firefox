@@ -161,8 +161,8 @@ Upload that zip, and paste the build instructions from the reviewer notes below.
 
 ## Notes to reviewer (paste-ready)
 
-**Hard limit: 3000 characters.** The text below is 2983, so there is almost no room —
-trim something before adding anything. Keep it ASCII: the field surprised us once by
+**Hard limit: 3000 characters.** The text below is 2993 (as submitted with 1.0.1), so
+there is almost no room — trim something before adding anything. Keep it ASCII: the field surprised us once by
 counting a longer string than the prose looked, and smart quotes/em dashes are the usual
 cause. The two sections a reviewer actually acts on are the games.geforce.com note (it
 stops them testing against a false premise) and the build instructions (required for the
@@ -185,8 +185,8 @@ PERMISSIONS / DATA
 - host_permissions for https://games.geforce.com/*: the one host contacted, to
   fetch NVIDIA's public catalog (the same one the GFN web app uses). Requested at
   runtime, and NOT required - see below.
-No user data, browsing activity or Steam account info is collected or sent. No
-analytics, no remote logging.
+No user data, browsing activity or Steam account info is collected or sent.
+No analytics or remote logging.
 
 ABOUT THE games.geforce.com GRANT (please read before testing)
 Firefox MV3 does not grant host_permissions at install, so the add-on requests
@@ -194,9 +194,10 @@ this one at runtime from its popup and onboarding page. Testing does NOT depend
 on accepting it: games.geforce.com/graphql responds with
 access-control-allow-origin: * and permits the headers we send, and we fetch
 with credentials omitted, so the request satisfies ordinary CORS whether or not
-the grant is given. Badges work on a clean install with nothing accepted. The
-grant is offered as insurance against NVIDIA tightening that CORS policy, and
-the UI presents it as optional.
+the grant is given. The grant is insurance against NVIDIA tightening CORS; the
+UI presents it as optional.
+NEW IN 1.0.1: requests carry an NV-Client-ID header, which NVIDIA now requires.
+It is the GFN web app's public client id, not a credential.
 
 HOW TO TEST
 1. Install. No prompt is needed; accept or ignore the optional grant on the
@@ -206,15 +207,14 @@ HOW TO TEST
 3. Open https://store.steampowered.com/wishlist/: supported games get a green
    pill, unsupported ones "Not available". ("couldn't check" = catalog
    unreachable; reload.)
-4. Failure path: go offline and reload a game page. The badge reads "couldn't
-   check", never a false "not supported".
+4. Offline, a game page reads "couldn't check", never a false "not supported".
 
 BUILDING FROM SOURCE (bundled with esbuild, no minification)
 Tooling is pinned via mise (Node 22.22.3) and just:
     mise install     # Node 22.22.3 + just
     just install     # npm ci from package-lock.json
     just build       # node build.mjs -> unpacked extension in dist/
-Without mise/just, on Node 22.22.3: npm ci && node build.mjs
+Without mise/just (Node 22.22.3): npm ci && node build.mjs
 
 build.mjs bundles five entry points (background, store, wishlist, popup,
 onboarding) as classic IIFE scripts and copies src/manifest.json, the icon
