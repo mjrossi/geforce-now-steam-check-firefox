@@ -35,8 +35,8 @@ export interface CatalogFetch {
  *  a confident "Not on GeForce NOW").
  *
  *  `maxPages` is a safety bound against a server that keeps handing back a
- *  cursor forever; at 1300 apps per page it sits far above the ~2200-app
- *  catalog. */
+ *  cursor forever; at 750 apps per page it sits far above the ~6400-app
+ *  catalog (~9 pages). */
 export async function fetchAllPages(
   fetchPage: FetchPage,
   maxPages: number,

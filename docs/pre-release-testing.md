@@ -42,7 +42,7 @@ the popup's one-click fix possible, doesn't exist below it.
 
 `games.geforce.com` is insurance against NVIDIA tightening CORS, not a gate. Verified
 against the live endpoint: it answers `access-control-allow-origin: *`, allows the
-`content-type` header, and the add-on fetches with `credentials: "omit"`. **Badges work on
+`content-type` and `nv-client-id` headers, and the add-on fetches with `credentials: "omit"`. **Badges work on
 a clean install with nothing accepted** — so no test below may assume that withholding this
 grant disables anything.
 
@@ -350,8 +350,8 @@ it any more.
 ## §D — Smoke
 
 - [ ] Popup: status light, Steam-game count, and age all render.
-- [ ] Popup's catalog count is labelled **Steam games** — it is the indexed subset (~2000),
-      not the raw catalog size the background logs (~2200). Both numbers are correct; see
+- [ ] Popup's catalog count is labelled **Steam games** — it is the indexed subset (~6200),
+      not the raw catalog size the background logs (~6400). Both numbers are correct; see
       the header comment in `src/feed/index-feed.ts` for the full reconciliation.
 - [ ] Supported banner's **Play** chip opens the GFN app; **web ↗** opens
       play.geforcenow.com.
