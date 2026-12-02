@@ -6,7 +6,8 @@
  *  match-pattern form. Keep it in sync with `host_permissions`.
  *
  *  **This grant is insurance, not a gate.** `games.geforce.com/graphql` answers
- *  with `access-control-allow-origin: *` and allows the `content-type` header, and
+ *  with `access-control-allow-origin: *` and allows the `content-type` and
+ *  `nv-client-id` headers (the latter required by the server since late 2026), and
  *  `fetchFeed` sends `credentials: "omit"` — so the catalog fetch satisfies
  *  ordinary CORS and succeeds with the permission ungranted. Verified against the
  *  live endpoint; the extension shipped for a while believing otherwise. What the

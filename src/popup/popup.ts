@@ -63,7 +63,7 @@ function renderCatalog(status: StatusResponse | undefined): void {
   }
   // "Steam games", not "games": this counts the *indexed* entries, which is the
   // GFN catalog narrowed to titles with a resolvable Steam app id — currently
-  // ~2000 of ~2200. Saying "games" invites a comparison with the raw catalog size
+  // ~6200 of ~6400 as of late 2026. Saying "games" invites a comparison with the raw catalog size
   // in the background log and reads like one of the two is wrong.
   const games = status.count.toLocaleString();
   catalogStatus.textContent = `Catalog: ${games} Steam games · updated ${formatAge(Date.now() - status.fetchedAt)}`;
