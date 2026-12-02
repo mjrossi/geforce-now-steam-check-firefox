@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-12-02
+
+**Catalog refreshes work again.** NVIDIA changed its catalog API around mid-November
+2026 in two ways, each fatal on its own, so every fetch had failed since then. Installed
+copies kept serving their last good catalog (by design, never a false "not supported"),
+but it went stale and the popup's *Refresh catalog* failed immediately.
+
+- The `apps` query now returns `403 FORBIDDEN` unless the request carries an
+  `NV-Client-ID` header. The add-on now sends the GeForce NOW web app's public client id.
+  No login or token is involved, and CORS explicitly allows the header, so the fetch
+  still works without the optional `games.geforce.com` grant.
+- The page-size cap on `apps(first:)` dropped from 1300 to 750, and requests above it
+  are rejected rather than clamped. The add-on now pages at 750. The catalog has also
+  grown to ~6,400 apps (~6,200 Steam games), so a full walk is ~9 pages.
+- A failed fetch now logs NVIDIA's own error text instead of only the HTTP status, so
+  the next API change names its cause in the background console.
+
 ## [1.0.0] — 2026-08-02
 
 First stable release: the AMO listing drops its **experimental** flag. No new page

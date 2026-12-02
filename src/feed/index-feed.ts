@@ -10,7 +10,9 @@ const RTX_FEATURE = "RTX_ENABLED";
  *  RTX_ENABLED capability flag.
  *
  *  **The index is smaller than the catalog, and that's correct** — measured
- *  against the live feed, 2215 catalog apps yield 2012 indexed ids. Don't "fix"
+ *  against the live feed, 2215 catalog apps yielded 2012 indexed ids (by
+ *  2026-12 the catalog had grown to 6397 apps → 6171 ids; the bucket counts below
+ *  are from the earlier measurement). Don't "fix"
  *  the drop rate without checking which bucket you're looking at:
  *  - ~200 have no Steam variant at all (Epic/Xbox/Uplay/Battle.net/GOG-only).
  *  - ~13 have a Steam variant whose `storeUrl` points at

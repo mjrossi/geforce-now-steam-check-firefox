@@ -21,9 +21,18 @@ import { log } from "../shared/log";
 // The legacy static `gfnpc-*.json` feed is abandoned and missing large swaths
 // of the catalog (it returns false negatives), so we query this instead.
 const GRAPHQL_URL = "https://games.geforce.com/graphql";
-// `first` is capped at 1300 server-side; the catalog is ~2200 apps, so we page.
-const PAGE_SIZE = 1300;
+// `first` is capped at 750 server-side (it was 1300 until late 2026; anything over
+// the cap is a 400 BAD_USER_INPUT, not a clamp). The catalog is ~6400 apps, so
+// a full walk is ~9 pages.
+const PAGE_SIZE = 750;
 const MAX_PAGES = 20; // safety bound against a misbehaving cursor
+// Since late 2026 the server refuses `apps` (403, extensions.code FORBIDDEN) unless
+// the request names a client. This is the GFN web app's own public client id, from
+// `lcars.clientId` in https://play.geforcenow.com/mall/shared/assets/config/config.json
+// — no user login or token involved. If fetches start 403ing again, that config is
+// the first thing to re-read: NVIDIA may rotate the id. CORS preflight explicitly
+// allows the header, so it doesn't make the ungranted fetch fail (feed-origin.ts).
+const GFN_CLIENT_ID = "ec7e38d4-03af-4b58-b131-cfb0495903ab";
 const APPS_QUERY = `query($after: String) {
   apps(country: "US", language: "en_US", first: ${PAGE_SIZE}, after: $after) {
     pageInfo { hasNextPage endCursor }
@@ -46,12 +55,18 @@ async function fetchAppsPage(after: string | null): Promise<AppsPage> {
   const res = await fetch(GRAPHQL_URL, {
     method: "POST",
     credentials: "omit",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "NV-Client-ID": GFN_CLIENT_ID },
     body: JSON.stringify({ query: APPS_QUERY, variables: { after } }),
   });
+  // GraphQL errors arrive with a non-2xx status too (403 FORBIDDEN, 400
+  // BAD_USER_INPUT), so read the body before judging the status: the error text
+  // is what names the cause when NVIDIA changes the API under us.
+  const body = (await res.json().catch(() => ({}))) as {
+    data?: { apps?: AppsPage };
+    errors?: unknown;
+  };
+  if (body.errors) throw new Error(`feed GraphQL error (HTTP ${res.status}): ${JSON.stringify(body.errors)}`);
   if (!res.ok) throw new Error(`feed HTTP ${res.status}`);
-  const body = (await res.json()) as { data?: { apps?: AppsPage }; errors?: unknown };
-  if (body.errors) throw new Error(`feed GraphQL error: ${JSON.stringify(body.errors)}`);
   const apps = body.data?.apps;
   if (!apps || !Array.isArray(apps.items)) throw new Error("feed missing apps.items");
   return apps;
@@ -81,7 +96,7 @@ onLocalKeyChange(DEBUG_KEY, (value) => {
 });
 
 // In-memory copy of the stored cache. Wishlist scrolling sends a lookup per
-// debounced mutation batch, and re-reading the ~150 KB cache from
+// debounced mutation batch, and re-reading the ~0.5 MB cache from
 // storage.local each time is wasted IPC. Safe because this module is the only
 // writer of CACHE_KEY; an MV3 background restart just repopulates it once.
 let cacheMemo: FeedCache | null = null;

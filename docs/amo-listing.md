@@ -80,6 +80,12 @@ Open source on [GitHub](https://github.com/mjrossi/geforce-now-steam-check-firef
 Keep these a tight user-facing changelog — what changed for *them*, not for the codebase.
 The full developer changelog lives in `CHANGELOG.md`.
 
+1.0.1:
+
+```
+Fixed the game catalog failing to update. NVIDIA changed how its catalog is accessed, so since mid-November badges were based on an out-of-date list and "Refresh catalog" failed. Both work again, and the catalog now covers over 6,000 Steam games.
+```
+
 1.0.0 (first stable release — the experimental flag comes off with this version):
 
 ```
@@ -155,7 +161,7 @@ Upload that zip, and paste the build instructions from the reviewer notes below.
 
 ## Notes to reviewer (paste-ready)
 
-**Hard limit: 3000 characters.** The text below is 2982, so there is almost no room —
+**Hard limit: 3000 characters.** The text below is 2983, so there is almost no room —
 trim something before adding anything. Keep it ASCII: the field surprised us once by
 counting a longer string than the prose looked, and smart quotes/em dashes are the usual
 cause. The two sections a reviewer actually acts on are the games.geforce.com note (it
@@ -186,7 +192,7 @@ ABOUT THE games.geforce.com GRANT (please read before testing)
 Firefox MV3 does not grant host_permissions at install, so the add-on requests
 this one at runtime from its popup and onboarding page. Testing does NOT depend
 on accepting it: games.geforce.com/graphql responds with
-access-control-allow-origin: * and permits the content-type header, and we fetch
+access-control-allow-origin: * and permits the headers we send, and we fetch
 with credentials omitted, so the request satisfies ordinary CORS whether or not
 the grant is given. Badges work on a clean install with nothing accepted. The
 grant is offered as insurance against NVIDIA tightening that CORS policy, and
