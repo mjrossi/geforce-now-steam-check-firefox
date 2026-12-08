@@ -1,0 +1,60 @@
+# Publishes a GitHub release when a version tag is pushed. Until this existed,
+# releases were made by hand and v1.0.1 shipped as a bare tag.
+#
+# The notes are that version's CHANGELOG.md section, followed by GitHub's
+# generated PR list and compare link. A release that already exists is left
+# alone, so you can still write one by hand (`gh release create`) before pushing
+# the tag and this workflow won't overwrite it.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches the manifest and package versions
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          manifest=$(jq -r .version src/manifest.json)
+          package=$(jq -r .version package.json)
+          if [ "$manifest" != "$version" ] || [ "$package" != "$version" ]; then
+            echo "::error::Tag $TAG does not match src/manifest.json ($manifest) / package.json ($package)"
+            exit 1
+          fi
+
+      - name: Extract the CHANGELOG section
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          awk -v v="$version" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
+            /^\[[^]]+\]: / { if (found) exit }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no entry for [$version]"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/notes.md"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists; leaving it alone."
+            exit 0
+          fi
+          gh release create "$TAG" --verify-tag --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" --generate-notes
