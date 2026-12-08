@@ -15,6 +15,7 @@ Tooling (node, just) is pinned in `mise.toml` — run `mise install` once, then 
 - `just lint` — builds, then `web-ext lint` over `dist/`. Must stay 0 errors / 0 warnings.
 - `just dev` — launches Firefox with the extension loaded (the only way to verify live-DOM behavior; an agent can't do this).
 - `just package` / `just sign` — distributable zip / signed `.xpi` (signing needs `WEB_EXT_API_*`).
+- **Releasing:** bump `version` in both `src/manifest.json` and `package.json`, move `[Unreleased]` in `CHANGELOG.md` to a dated `[x.y.z]` section (plus its compare link), merge, then push a `vx.y.z` tag on `main`. `.github/workflows/release.yml` creates the GitHub release from that CHANGELOG section. It fails if the tag doesn't match both versions or the section is missing, and it leaves a hand-written release that already exists alone.
 
 Tests that touch the DOM start with `// @vitest-environment jsdom`.
 

@@ -170,7 +170,8 @@ coverage — this release is about surviving and supporting a wider install base
 - Background service caches the catalog (12 h TTL) and indexes it by Steam app id;
   content scripts inject namespaced `gfn-check-*` badges.
 
-[Unreleased]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v0.4.0...v1.0.0
 [0.4.0]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v0.2.1...v0.3.0
