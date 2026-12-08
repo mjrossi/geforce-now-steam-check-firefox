@@ -27,11 +27,14 @@ when 1.0.0 goes up — that is what the release is for — and leave it unchecke
 - **Privacy policy:** include it (text below) — optional since data collection is "none",
   but reassuring at no cost.
 - **EULA:** none. Unnecessary for a free, MIT-licensed extension; skip it.
-- **Minimum Firefox:** 128 (set via `strict_min_version`). Required by
-  `optional_host_permissions`, which backs the popup's one-click "always run on Steam"
-  button; 128 is also where the per-site "only when clicked" control shipped.
-- **Applications:** Firefox (desktop) only. Leave **Firefox for Android** unchecked — the
-  content scripts target desktop Steam markup and are untested on mobile.
+- **Minimum Firefox:** 140 (set via `strict_min_version`). This is the first version that
+  supports `data_collection_permissions`. Before that the floor was 128, which
+  `optional_host_permissions` (behind the popup's one-click "always run on Steam" button)
+  needs, and where the per-site "only when clicked" control shipped. 140 still covers both.
+- **Applications:** Firefox (desktop) only. Leave **Firefox for Android** unchecked. The
+  content scripts target desktop Steam markup and are untested on mobile. The manifest's
+  `gecko_android` minimum (142) is there only to satisfy `web-ext lint`; it doesn't mean
+  the add-on supports Android.
 
 ---
 

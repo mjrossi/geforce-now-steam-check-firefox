@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+- **Now requires Firefox 140 or later** (was 128). This is the first version that supports
+  the manifest's `data_collection_permissions` declaration, which AMO requires; older
+  versions silently ignored it. Versions 128–139 are past end-of-life, and 140 is an ESR.
+
 ## [1.0.1] — 2026-12-02
 
 **Catalog refreshes work again.** NVIDIA changed its catalog API around mid-November

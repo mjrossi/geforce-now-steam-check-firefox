@@ -37,8 +37,9 @@ of this plan had it backwards:
 | `store.steampowered.com` | `content_scripts[].matches` | **on** | Firefox switches to *click-to-run* — badges appear only after clicking the toolbar icon |
 | `games.geforce.com` | `host_permissions` | off | **Nothing.** The catalog fetch clears plain CORS without it |
 
-Requires **Firefox 128+** (`strict_min_version`): `optional_host_permissions`, which makes
-the popup's one-click fix possible, doesn't exist below it.
+Requires **Firefox 140+** (`strict_min_version`). That's the first version that supports
+`data_collection_permissions`. `optional_host_permissions`, which makes the popup's one-click
+fix possible, needs 128, so 140 covers it.
 
 `games.geforce.com` is insurance against NVIDIA tightening CORS, not a gate. Verified
 against the live endpoint: it answers `access-control-allow-origin: *`, allows the
