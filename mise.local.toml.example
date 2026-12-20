@@ -1,6 +1,6 @@
 # Copy to mise.local.toml (gitignored) for machine-specific overrides.
 # [tools]
-# node = "22.22.3"
+# node = "24.24.0"
 
 # AMO signing credentials for `just sign` (self-distribution).
 # Generate at https://addons.mozilla.org/en-US/developers/addon/api/key/
