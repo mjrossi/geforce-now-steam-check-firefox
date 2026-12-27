@@ -87,6 +87,15 @@ Open source on [GitHub](https://github.com/mjrossi/geforce-now-steam-check-firef
 Keep these a tight user-facing changelog — what changed for *them*, not for the codebase.
 The full developer changelog lives in `CHANGELOG.md`.
 
+1.0.2:
+
+```
+- The welcome page and toolbar popup now say clearly that this is an unofficial add-on: not affiliated with NVIDIA or Valve, may stop working at any time, use at your own risk.
+- Now requires Firefox 140 or later.
+
+Badges work exactly as before.
+```
+
 1.0.1:
 
 ```
@@ -168,7 +177,7 @@ Upload that zip, and paste the build instructions from the reviewer notes below.
 
 ## Notes to reviewer (paste-ready)
 
-**Hard limit: 3000 characters.** The text below is 2993 (as submitted with 1.0.1), so
+**Hard limit: 3000 characters.** The text below is 2991 (as prepared for 1.0.2), so
 there is almost no room — trim something before adding anything. Keep it ASCII: the field surprised us once by
 counting a longer string than the prose looked, and smart quotes/em dashes are the usual
 cause. The two sections a reviewer actually acts on are the games.geforce.com note (it
@@ -203,7 +212,7 @@ access-control-allow-origin: * and permits the headers we send, and we fetch
 with credentials omitted, so the request satisfies ordinary CORS whether or not
 the grant is given. The grant is insurance against NVIDIA tightening CORS; the
 UI presents it as optional.
-NEW IN 1.0.1: requests carry an NV-Client-ID header, which NVIDIA now requires.
+Since 1.0.1 requests carry an NV-Client-ID header, which NVIDIA now requires.
 It is the GFN web app's public client id, not a credential.
 
 HOW TO TEST
@@ -217,11 +226,11 @@ HOW TO TEST
 4. Offline, a game page reads "couldn't check", never a false "not supported".
 
 BUILDING FROM SOURCE (bundled with esbuild, no minification)
-Tooling is pinned via mise (Node 22.22.3) and just:
-    mise install     # Node 22.22.3 + just
+Tooling is pinned via mise (Node 24.24.0) and just:
+    mise install     # Node 24.24.0 + just
     just install     # npm ci from package-lock.json
     just build       # node build.mjs -> unpacked extension in dist/
-Without mise/just (Node 22.22.3): npm ci && node build.mjs
+Without mise/just (Node 24.24.0): npm ci && node build.mjs
 
 build.mjs bundles five entry points (background, store, wishlist, popup,
 onboarding) as classic IIFE scripts and copies src/manifest.json, the icon
