@@ -6,9 +6,14 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.0.2] — 2026-12-27
+
 - **Now requires Firefox 140 or later** (was 128). This is the first version that supports
   the manifest's `data_collection_permissions` declaration, which AMO requires; older
   versions silently ignored it. Versions 128–139 are past end-of-life, and 140 is an ESR.
+- **Clearer unofficial-project notice** on the welcome page and in the popup, README, AMO
+  listing and privacy policy: not affiliated with NVIDIA or Valve, may stop working at any
+  time, use at your own risk.
 
 ## [1.0.1] — 2026-12-02
 
@@ -174,7 +179,8 @@ coverage — this release is about surviving and supporting a wider install base
 - Background service caches the catalog (12 h TTL) and indexes it by Steam app id;
   content scripts inject namespaced `gfn-check-*` badges.
 
-[Unreleased]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v0.4.0...v1.0.0
 [0.4.0]: https://github.com/mjrossi/geforce-now-steam-check-firefox/compare/v0.3.0...v0.4.0

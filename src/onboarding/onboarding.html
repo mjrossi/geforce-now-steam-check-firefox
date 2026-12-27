@@ -36,6 +36,13 @@
         cursor: pointer;
       }
       button:disabled { background: #3a4654; color: #8a98a6; cursor: default; }
+      .notice {
+        margin: 24px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid #2a3a4a;
+        color: #8a98a6;
+        font-size: 13px;
+      }
     </style>
   </head>
   <body>
@@ -60,6 +67,13 @@
         NVIDIA ever changes how the catalog may be read.
       </p>
       <button id="enable" hidden>Allow direct catalog access</button>
+      <p class="notice">
+        <strong>Unofficial, use at your own risk.</strong> This add-on is not made,
+        endorsed, sponsored or supported by NVIDIA or Valve. It relies on an
+        undocumented NVIDIA service, so it may stop working at any time, and
+        availability shown may be wrong or out of date. Check GeForce NOW itself
+        before buying a game.
+      </p>
       <script src="onboarding.js"></script>
     </main>
   </body>

@@ -6,6 +6,13 @@ A Firefox extension that badges Steam store and wishlist pages with NVIDIA
 **GeForce NOW** availability — so you can see whether a game streams on GFN without
 leaving Steam.
 
+> **Unofficial project, not affiliated with NVIDIA.** This extension is not made,
+> endorsed, sponsored or supported by NVIDIA or Valve. It reads an undocumented NVIDIA
+> catalog service that NVIDIA can change, restrict or shut off without notice, so **it may
+> stop working at any time**. Availability shown may be wrong or out of date; check
+> GeForce NOW itself before buying a game. Provided as is, with no warranty. **Use at your
+> own risk.**
+
 On any Steam game's store page or your wishlist, it checks the title against NVIDIA's
 GeForce NOW catalog and draws a small badge:
 
@@ -107,5 +114,5 @@ background console to see whether that app id is present in the indexed feed.
 [MIT](LICENSE) © mjrossi
 
 GeForce NOW and RTX are trademarks of NVIDIA Corporation; Steam is a trademark of Valve
-Corporation. This extension is an independent project and is not affiliated with,
-endorsed by, or sponsored by NVIDIA or Valve.
+Corporation. This is an unofficial, independent project; see the notice at the top of this
+page.
