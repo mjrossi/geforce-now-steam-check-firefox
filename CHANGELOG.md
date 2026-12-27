@@ -9,8 +9,9 @@ All notable changes to this project are documented here. The format is based on
 - **Now requires Firefox 140 or later** (was 128). This is the first version that supports
   the manifest's `data_collection_permissions` declaration, which AMO requires; older
   versions silently ignored it. Versions 128–139 are past end-of-life, and 140 is an ESR.
-- **Clearer unofficial-project notice** in the README, AMO listing and privacy policy: not
-  affiliated with NVIDIA or Valve, may stop working at any time, use at your own risk.
+- **Clearer unofficial-project notice** on the welcome page and in the popup, README, AMO
+  listing and privacy policy: not affiliated with NVIDIA or Valve, may stop working at any
+  time, use at your own risk.
 
 ## [1.0.1] — 2026-12-02
 
