@@ -67,6 +67,10 @@ Works on Steam store pages and your Steam wishlist (store.steampowered.com).
 
 The extension caches NVIDIA's public GeForce NOW catalog locally, refreshed every 12 hours. When you open a game page, it looks the game up in the local cache and draws the badge — no extra tabs, no searching.
 
+**Unofficial, use at your own risk**
+
+This is an independent project. It is not made, endorsed, sponsored or supported by NVIDIA or Valve. It reads an undocumented NVIDIA catalog service that NVIDIA can change, restrict or shut off without notice, so **it may stop working at any time**. Availability shown may be wrong or out of date; check GeForce NOW itself before buying a game. Provided as is, with no warranty.
+
 **Privacy**
 
 > No data collection, no analytics, no accounts. The only network request is to NVIDIA's public catalog at games.geforce.com. Nothing about you, your browsing, or your Steam account is ever sent anywhere.

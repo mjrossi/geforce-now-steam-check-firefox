@@ -34,5 +34,8 @@ The extension's manifest declares `data_collection_permissions: { required: ["no
 
 ## Contact
 
+This is an independent project, not affiliated with NVIDIA or Valve. This policy covers
+only the extension, not their websites or services.
+
 Questions or concerns: open an issue at
 <https://github.com/mjrossi/geforce-now-steam-check-firefox/issues>.
